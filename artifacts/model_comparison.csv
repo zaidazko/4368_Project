@@ -1,0 +1,4 @@
+model,accuracy,precision,recall,f1,ham_flagged_as_spam,spam_missed
+Naive Bayes,0.97,1.0,0.8182,0.9,0,18
+SVM,0.9933,0.9897,0.9697,0.9796,1,3
+Logistic Regression,0.995,0.9898,0.9798,0.9848,1,2

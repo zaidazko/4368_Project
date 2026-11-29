@@ -1,14 +1,17 @@
-name: Task 4 app tests
+name: Submission integration tests
 
 on:
   push:
-    branches: [yousif-task4-streamlit]
+    branches:
+      - yousif-task4-streamlit
+      - submission-integration-check
   pull_request:
     paths:
       - app.py
-      - src/inference.py
-      - src/preprocess.py
+      - src/**
       - tests/**
+      - artifacts/*.joblib
+      - artifacts/*.json
       - requirements.txt
       - .github/workflows/task4-tests.yml
 
@@ -23,6 +26,6 @@ jobs:
       - name: Install packages
         run: pip install -r requirements.txt
       - name: Check Python files
-        run: python -m compileall -q app.py src
-      - name: Run tests
+        run: python -m compileall -q app.py src tests
+      - name: Run full test suite
         run: python -m unittest discover -s tests -v
